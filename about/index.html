@@ -688,6 +688,51 @@ body.locked{overflow:hidden}
   .s-bar{display:none}
   .js .rv .num{transform:none}
 }
+
+/* ---------- registration mark ---------- */
+.fb-l{display:flex;flex-wrap:wrap;gap:8px 20px;align-items:center}
+.ftr-reg{display:inline-flex;align-items:center;gap:7px;color:var(--teal-2)}
+.ftr-reg svg{width:12px;height:12px;flex:0 0 auto}
+/* the tick draws itself as the block arrives, so the mark reads as something
+   that was checked rather than a sticker that was always sitting there */
+.vtick circle{stroke-dasharray:88;stroke-dashoffset:88;transition:stroke-dashoffset .8s var(--e-out)}
+.vtick path{stroke-dasharray:26;stroke-dashoffset:26;transition:stroke-dashoffset .5s var(--e-out) .55s}
+.rv.in .vtick circle,.rv.in .vtick path{stroke-dashoffset:0}
+/* the footer never reveals, so its tick is simply drawn */
+footer .vtick circle,footer .vtick path{stroke-dashoffset:0}
+@media(prefers-reduced-motion:reduce){.vtick circle,.vtick path{stroke-dashoffset:0!important;transition:none}}
+
+.vbadge{display:inline-flex;align-items:center;gap:8px;font-family:var(--f-display);
+  font-size:.74rem;font-weight:600;letter-spacing:.03em;color:var(--teal-2);
+  background:rgba(20,184,166,.1);border:1px solid rgba(20,184,166,.3);
+  border-radius:99px;padding:5px 13px 5px 10px;white-space:nowrap;vertical-align:middle}
+.vbadge svg{width:14px;height:14px;flex:0 0 auto}
+.vbadge--q{font-size:.68rem;padding:4px 11px 4px 9px}
+
+/* ---------- the registration record ---------- */
+.reccard{position:relative;overflow:hidden;background:var(--surface);
+  border:1px solid rgba(20,184,166,.26);border-radius:var(--radius);padding:30px 24px;max-width:760px}
+@media(min-width:620px){.reccard{padding:34px 32px}}
+/* a quiet guilloche, the way a printed certificate carries one, built from
+   gradients rather than an image so it stays sharp at any size */
+.reccard::before{content:"";position:absolute;inset:-45%;pointer-events:none;opacity:.55;
+  background:
+    repeating-conic-gradient(from 0deg at 50% 50%, rgba(20,184,166,.075) 0deg 1.6deg, transparent 1.6deg 7deg),
+    repeating-radial-gradient(circle at 50% 50%, transparent 0 15px, rgba(20,184,166,.055) 15px 16px);
+  -webkit-mask-image:radial-gradient(circle at 74% 26%, #000, transparent 70%);
+          mask-image:radial-gradient(circle at 74% 26%, #000, transparent 70%)}
+.reccard>*{position:relative}
+.rec-top{display:flex;align-items:flex-start;justify-content:space-between;gap:18px;flex-wrap:wrap;
+  padding-bottom:20px;border-bottom:1px solid var(--hairline);margin-bottom:24px}
+.rec-who{font-family:var(--f-display);font-size:1.06rem;font-weight:600;color:var(--head);line-height:1.3}
+.rec-who span{display:block;font-family:var(--f-body);font-size:.79rem;font-weight:400;
+  color:var(--muted);margin-top:4px}
+.rec-fields{display:grid;grid-template-columns:repeat(auto-fit,minmax(190px,1fr));gap:20px 28px;margin:0}
+.rec-fields dt{font-family:var(--f-display);font-size:.63rem;font-weight:700;letter-spacing:.18em;
+  text-transform:uppercase;color:var(--muted);margin-bottom:6px}
+.rec-fields dd{font-size:.99rem;color:var(--ink);font-variant-numeric:tabular-nums;margin:0;line-height:1.45}
+.rec-foot{margin-top:24px;padding-top:18px;border-top:1px solid var(--hairline);
+  font-size:.82rem;color:var(--muted)}
 </style>
 </head>
 <body>
@@ -764,6 +809,7 @@ body.locked{overflow:hidden}
     <div class="rv" style="margin-top:24px">
       <p class="lead">Robin Joseph founded Voice to Value in 2024 with one goal: help businesses turn creative ideas into something that earns its place. Two years of working closely with clients across different industries shaped how the agency approaches marketing, creativity and growth.</p>
       <p class="lead" style="margin-top:18px">In 2026 that became Valency. The name change is not cosmetic. It marks the point where creativity, technology and strategy stopped being three separate services and started being one way of working: smarter execution, AI used where it genuinely speeds things up, and a connected approach instead of six disconnected ones.</p>
+      <p class="lead" style="margin-top:18px">Valency is a registered business in Pakistan, filed with the Federal Board of Revenue in 2026, and is run from Punjab. <span class="vbadge vbadge--q"><svg class="vtick" viewBox="0 0 32 32" fill="none" aria-hidden="true"><circle cx="16" cy="16" r="14" stroke="currentColor" stroke-width="2.6"/><path d="M10 16.5l4 4 8-8.5" stroke="currentColor" stroke-width="2.8" stroke-linecap="round" stroke-linejoin="round"/></svg> FBR Registered</span></p>
       <p class="lead" style="margin-top:18px">Valency is the chemistry term for how many bonds an element can form. It is the right name for an agency built on the idea that the value only shows up in what the parts make together.</p>
     </div>
   </div>
@@ -819,6 +865,40 @@ body.locked{overflow:hidden}
           width="900" height="1125" alt="Timmer Haroon, Co-Founder" loading="lazy" decoding="async">
       </div>
     </article>
+  </div>
+</section>
+
+<!-- ===== REGISTRATION ===== -->
+<section class="sec" id="registration">
+  <div class="wrap">
+    <div class="rv intro" style="max-width:620px;margin-bottom:30px">
+      <div class="eyebrow">On the record</div>
+      <h2>A registered <span class="coral">business</span>.</h2>
+    </div>
+    <div class="rv reccard" style="margin-inline:auto">
+      <div class="rec-top">
+        <div class="rec-who">
+          Valency
+          <span>Creative and digital growth agency</span>
+        </div>
+        <span class="vbadge"><svg class="vtick" viewBox="0 0 32 32" fill="none" aria-hidden="true"><circle cx="16" cy="16" r="14" stroke="currentColor" stroke-width="2.6"/><path d="M10 16.5l4 4 8-8.5" stroke="currentColor" stroke-width="2.8" stroke-linecap="round" stroke-linejoin="round"/></svg> Registered and active</span>
+      </div>
+      <dl class="rec-fields">
+        <div>
+          <dt>Registered with</dt>
+          <dd>Federal Board of Revenue, Pakistan</dd>
+        </div>
+        <div>
+          <dt>Registered since</dt>
+          <dd>2026</dd>
+        </div>
+        <div>
+          <dt>Based in</dt>
+          <dd>Punjab, Pakistan</dd>
+        </div>
+      </dl>
+      <p class="rec-foot">Registration details are held with the Federal Board of Revenue. No personal identification is published on this site.</p>
+    </div>
   </div>
 </section>
 
@@ -880,7 +960,10 @@ body.locked{overflow:hidden}
 
     </div>
     <div class="fbottom">
-      <span>&copy; 2026 Valency. All rights reserved.</span>
+      <span class="fb-l">
+        <span>&copy; 2026 Valency. All rights reserved.</span>
+        <span class="ftr-reg"><svg class="vtick" viewBox="0 0 32 32" fill="none" aria-hidden="true"><circle cx="16" cy="16" r="14" stroke="currentColor" stroke-width="2.6"/><path d="M10 16.5l4 4 8-8.5" stroke="currentColor" stroke-width="2.8" stroke-linecap="round" stroke-linejoin="round"/></svg> FBR Registered, Pakistan</span>
+      </span>
       <a href="#">Privacy Policy</a>
     </div>
   </div>

@@ -688,6 +688,19 @@ body.locked{overflow:hidden}
   .s-bar{display:none}
   .js .rv .num{transform:none}
 }
+
+/* ---------- registration mark ---------- */
+.fb-l{display:flex;flex-wrap:wrap;gap:8px 20px;align-items:center}
+.ftr-reg{display:inline-flex;align-items:center;gap:7px;color:var(--teal-2)}
+.ftr-reg svg{width:12px;height:12px;flex:0 0 auto}
+/* the tick draws itself as the block arrives, so the mark reads as something
+   that was checked rather than a sticker that was always sitting there */
+.vtick circle{stroke-dasharray:88;stroke-dashoffset:88;transition:stroke-dashoffset .8s var(--e-out)}
+.vtick path{stroke-dasharray:26;stroke-dashoffset:26;transition:stroke-dashoffset .5s var(--e-out) .55s}
+.rv.in .vtick circle,.rv.in .vtick path{stroke-dashoffset:0}
+/* the footer never reveals, so its tick is simply drawn */
+footer .vtick circle,footer .vtick path{stroke-dashoffset:0}
+@media(prefers-reduced-motion:reduce){.vtick circle,.vtick path{stroke-dashoffset:0!important;transition:none}}
 </style>
 </head>
 <body>
@@ -857,7 +870,10 @@ body.locked{overflow:hidden}
 
     </div>
     <div class="fbottom">
-      <span>&copy; 2026 Valency. All rights reserved.</span>
+      <span class="fb-l">
+        <span>&copy; 2026 Valency. All rights reserved.</span>
+        <span class="ftr-reg"><svg class="vtick" viewBox="0 0 32 32" fill="none" aria-hidden="true"><circle cx="16" cy="16" r="14" stroke="currentColor" stroke-width="2.6"/><path d="M10 16.5l4 4 8-8.5" stroke="currentColor" stroke-width="2.8" stroke-linecap="round" stroke-linejoin="round"/></svg> FBR Registered, Pakistan</span>
+      </span>
       <a href="#">Privacy Policy</a>
     </div>
   </div>

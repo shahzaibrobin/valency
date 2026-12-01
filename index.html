@@ -687,6 +687,34 @@ body.locked{overflow:hidden}
   .s-bar{display:none}
   .js .rv .num{transform:none}
 }
+
+/* ---------- registration mark ---------- */
+.fb-l{display:flex;flex-wrap:wrap;gap:8px 20px;align-items:center}
+.ftr-reg{display:inline-flex;align-items:center;gap:7px;color:var(--teal-2)}
+.ftr-reg svg{width:12px;height:12px;flex:0 0 auto}
+/* the tick draws itself as the block arrives, so the mark reads as something
+   that was checked rather than a sticker that was always sitting there */
+.vtick circle{stroke-dasharray:88;stroke-dashoffset:88;transition:stroke-dashoffset .8s var(--e-out)}
+.vtick path{stroke-dasharray:26;stroke-dashoffset:26;transition:stroke-dashoffset .5s var(--e-out) .55s}
+.rv.in .vtick circle,.rv.in .vtick path{stroke-dashoffset:0}
+/* the footer never reveals, so its tick is simply drawn */
+footer .vtick circle,footer .vtick path{stroke-dashoffset:0}
+@media(prefers-reduced-motion:reduce){.vtick circle,.vtick path{stroke-dashoffset:0!important;transition:none}}
+
+.hero-proof .pill--reg{color:var(--teal-2)}
+.hero-proof .pill--reg svg{width:13px;height:13px;flex:0 0 auto}
+
+/* ---------- the trust row ---------- */
+.tbar{display:grid;grid-template-columns:1fr;gap:1px;background:var(--hairline);
+  border:1px solid var(--hairline);border-radius:var(--radius);overflow:hidden}
+@media(min-width:560px){.tbar{grid-template-columns:repeat(2,1fr)}}
+@media(min-width:960px){.tbar{grid-template-columns:repeat(4,1fr)}}
+.tcell{background:var(--surface);padding:26px 22px;display:flex;flex-direction:column;gap:12px}
+.tcell i{width:36px;height:36px;display:grid;place-items:center;border-radius:11px;
+  background:rgba(20,184,166,.12);border:1px solid rgba(20,184,166,.26);color:var(--teal-2)}
+.tcell i svg{width:18px;height:18px}
+.tcell b{font-family:var(--f-display);font-size:.96rem;font-weight:600;color:var(--head);letter-spacing:-.012em}
+.tcell span{font-size:.87rem;color:var(--muted);line-height:1.52}
 </style>
 </head>
 <body>
@@ -783,6 +811,7 @@ body.locked{overflow:hidden}
           </div>
         </div>
         <span class="pill"><i class="fa-solid fa-layer-group" aria-hidden="true"></i>Video &middot; Social &middot; Email &middot; Web</span>
+        <span class="pill pill--reg"><svg class="vtick" viewBox="0 0 32 32" fill="none" aria-hidden="true"><circle cx="16" cy="16" r="14" stroke="currentColor" stroke-width="2.6"/><path d="M10 16.5l4 4 8-8.5" stroke="currentColor" stroke-width="2.8" stroke-linecap="round" stroke-linejoin="round"/></svg> FBR Registered</span>
       </div>
     </div>
   </div>
@@ -867,6 +896,40 @@ body.locked{overflow:hidden}
       <img src="assets/logos/lumi-skin.webp" alt="" height="34" loading="lazy" decoding="async" aria-hidden="true">
     </div>
 </div>
+
+<!-- ===== WHO YOU ARE HIRING ===== -->
+<section class="sec sec--surface" id="registered">
+  <div class="wrap">
+    <div class="rv intro" style="max-width:620px">
+      <div class="eyebrow">Who you are hiring</div>
+      <h2>A registered business, <span class="coral">not a profile</span>.</h2>
+      <p class="lead" style="margin-inline:auto">Work goes through a company that files in Pakistan and sits in one place, with one team in it.</p>
+    </div>
+
+    <div class="tbar rv" style="margin-top:30px">
+      <div class="tcell">
+        <i><i class="fa-solid fa-shield-halved" aria-hidden="true"></i></i>
+        <b>FBR Registered</b>
+        <span>Filed with the Federal Board of Revenue in Pakistan, status active.</span>
+      </div>
+      <div class="tcell">
+        <i><i class="fa-solid fa-calendar-check" aria-hidden="true"></i></i>
+        <b>Registered since</b>
+        <span>2026</span>
+      </div>
+      <div class="tcell">
+        <i><i class="fa-solid fa-location-dot" aria-hidden="true"></i></i>
+        <b>Based in Punjab</b>
+        <span>Pakistan. One team working to one plan, in one place.</span>
+      </div>
+      <div class="tcell">
+        <i><i class="fa-solid fa-arrow-trend-up" aria-hidden="true"></i></i>
+        <b>Working since 2024</b>
+        <span>Client work across different industries, in house from end to end.</span>
+      </div>
+    </div>
+  </div>
+</section>
 
 <!-- ===== THE PROBLEM ===== -->
 <section class="sec sec--grad" id="problem">
@@ -1252,7 +1315,10 @@ body.locked{overflow:hidden}
 
     </div>
     <div class="fbottom">
-      <span>&copy; 2026 Valency. All rights reserved.</span>
+      <span class="fb-l">
+        <span>&copy; 2026 Valency. All rights reserved.</span>
+        <span class="ftr-reg"><svg class="vtick" viewBox="0 0 32 32" fill="none" aria-hidden="true"><circle cx="16" cy="16" r="14" stroke="currentColor" stroke-width="2.6"/><path d="M10 16.5l4 4 8-8.5" stroke="currentColor" stroke-width="2.8" stroke-linecap="round" stroke-linejoin="round"/></svg> FBR Registered, Pakistan</span>
+      </span>
       <a href="#">Privacy Policy</a>
     </div>
   </div>
