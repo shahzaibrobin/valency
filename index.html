@@ -701,8 +701,33 @@ body.locked{overflow:hidden}
 footer .vtick circle,footer .vtick path{stroke-dashoffset:0}
 @media(prefers-reduced-motion:reduce){.vtick circle,.vtick path{stroke-dashoffset:0!important;transition:none}}
 
-.hero-proof .pill--reg{color:var(--teal-2)}
-.hero-proof .pill--reg svg{width:13px;height:13px;flex:0 0 auto}
+/* The registration mark in the hero. It sits beside muted grey text, so on
+   its own weight it was never going to be noticed: filled in the second brand
+   colour so it answers the coral button without copying it, with a rim glow
+   that breathes and a sheen that crosses it every few seconds, the same sheen
+   the buttons use on hover. Dark text on teal measures well past AA. */
+.hero-proof .pill--reg{position:relative;overflow:hidden;isolation:isolate;
+  font-family:var(--f-display);font-size:.71rem;font-weight:700;
+  letter-spacing:.11em;text-transform:uppercase;color:#0A0A0B;
+  background:linear-gradient(135deg,var(--teal-2),var(--teal));
+  border-radius:99px;padding:7px 15px 7px 11px;gap:7px;
+  animation:regGlow 3.4s ease-in-out infinite}
+.hero-proof .pill--reg svg,.hero-proof .pill--reg b{position:relative;z-index:1}
+.hero-proof .pill--reg svg{width:14px;height:14px;flex:0 0 auto}
+.hero-proof .pill--reg b{font-weight:700}
+.hero-proof .pill--reg::after{content:"";position:absolute;inset:0;z-index:0;
+  background:linear-gradient(90deg,transparent,rgba(255,255,255,.6),transparent);
+  transform:translateX(-120%) skewX(-18deg);
+  animation:regSheen 4.8s ease-in-out infinite}
+@keyframes regGlow{
+  0%,100%{box-shadow:0 0 0 1px rgba(45,212,191,.45), 0 6px 18px rgba(20,184,166,.24)}
+  50%{box-shadow:0 0 0 1px rgba(45,212,191,.8), 0 8px 30px rgba(20,184,166,.55)}}
+@keyframes regSheen{
+  0%,64%{transform:translateX(-120%) skewX(-18deg)}
+  90%,100%{transform:translateX(120%) skewX(-18deg)}}
+@media(prefers-reduced-motion:reduce){
+  .hero-proof .pill--reg{animation:none;box-shadow:0 0 0 1px rgba(45,212,191,.6)}
+  .hero-proof .pill--reg::after{animation:none;opacity:0}}
 
 /* ---------- the trust row ---------- */
 .tbar{display:grid;grid-template-columns:1fr;gap:1px;background:var(--hairline);
@@ -811,7 +836,7 @@ footer .vtick circle,footer .vtick path{stroke-dashoffset:0}
           </div>
         </div>
         <span class="pill"><i class="fa-solid fa-layer-group" aria-hidden="true"></i>Video &middot; Social &middot; Email &middot; Web</span>
-        <span class="pill pill--reg"><svg class="vtick" viewBox="0 0 32 32" fill="none" aria-hidden="true"><circle cx="16" cy="16" r="14" stroke="currentColor" stroke-width="2.6"/><path d="M10 16.5l4 4 8-8.5" stroke="currentColor" stroke-width="2.8" stroke-linecap="round" stroke-linejoin="round"/></svg> FBR Registered</span>
+        <span class="pill pill--reg"><svg class="vtick" viewBox="0 0 32 32" fill="none" aria-hidden="true"><circle cx="16" cy="16" r="14" stroke="currentColor" stroke-width="2.6"/><path d="M10 16.5l4 4 8-8.5" stroke="currentColor" stroke-width="2.8" stroke-linecap="round" stroke-linejoin="round"/></svg><b>FBR Registered</b></span>
       </div>
     </div>
   </div>
